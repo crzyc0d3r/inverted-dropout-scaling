@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="910" height="426" viewBox="0 0 910 426" role="img" aria-labelledby="title description">
+  <title id="title">Inverted dropout and activation scaling · Architecture and data flow</title>
+  <desc id="description">dropout.py Dropout layer → exp 1: expected input naive ~60 vs inverted ~100. dropout.py Dropout layer → exp 2: kept values equal x / 1-p exactly. dropout.py Dropout layer → exp 3: Monte-Carlo train vs inference distributions. exp 3: Monte-Carlo train vs inference distributions → distributions.png (--plot).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="908" height="424" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M375.26,76.44 C337.74,92.63 293.62,111.68 254.76,128.45" class="edge-bg"/><path d="M375.26,76.44 C337.74,92.63 293.62,111.68 254.76,128.45" class="edge"/><polygon class="arrow" points="256.29,131.71 245.41,132.48 253.44,125.09"/></g>
+    <g class="gray"><path d="M462,76.26 C462,89.81 462,105.37 462,119.94" class="edge-bg"/><path d="M462,76.26 C462,89.81 462,105.37 462,119.94" class="edge"/><polygon class="arrow" points="465.61,119.83 462,130.13 458.4,119.83"/></g>
+    <g class="gray"><path d="M539.42,76.44 C565.08,88.85 594.21,102.94 622.03,116.39" class="edge-bg"/><path d="M539.42,76.44 C565.08,88.85 594.21,102.94 622.03,116.39" class="edge"/><polygon class="arrow" points="623.46,113.08 631.16,120.81 620.32,119.57"/></g>
+    <g class="gray"><path d="M736,222.26 C736,244.14 736,269.85 736,291.56" class="edge-bg"/><path d="M736,222.26 C736,244.14 736,269.85 736,291.56" class="edge"/><polygon class="arrow" points="739.61,291.28 736,301.58 732.4,291.28"/></g>
+    <g class="ink"><rect class="node" x="363.5" y="0" width="197" height="76" rx="14"/><circle class="well" cx="394.5" cy="38" r="20"/><use xlink:href="#i-code" transform="translate(381.3,24.8) scale(.55)"/><text x="483" y="32.5" class="main">dropout.py</text><text x="483" y="55.5" class="sub">Dropout layer</text></g>
+    <g class="green"><rect class="node" x="0" y="134.5" width="310" height="76" rx="14"/><circle class="well" cx="31" cy="172.5" r="20"/><use xlink:href="#i-check" transform="translate(17.8,159.3) scale(.55)"/><text x="176" y="167" class="main">exp 1: expected input</text><text x="176" y="190" class="sub">naive ~60 vs inverted ~100</text></g>
+    <g class="green"><rect class="node" x="337" y="134.5" width="250" height="76" rx="14"/><circle class="well" cx="368" cy="172.5" r="20"/><use xlink:href="#i-check" transform="translate(354.8,159.3) scale(.55)"/><text x="483" y="167" class="main">exp 2: kept values</text><text x="483" y="190" class="sub">equal x / 1-p exactly</text></g>
+    <g class="violet"><rect class="node" x="614" y="123" width="244" height="99" rx="14"/><circle class="well" cx="645" cy="172.5" r="20"/><use xlink:href="#i-tune" transform="translate(631.8,159.3) scale(.55)"/><text x="757" y="155.5" class="main">exp 3: Monte-Carlo</text><text x="757" y="178.5" class="sub">train vs inference</text><text x="757" y="201.5" class="sub">distributions</text></g>
+    <g class="green"><rect class="node" x="624" y="306" width="224" height="68" rx="14"/><circle class="well" cx="655" cy="340" r="20"/><use xlink:href="#i-check" transform="translate(641.8,326.8) scale(.55)"/><text x="757" y="346" class="main">distributions.png</text></g>
+    <g class="gray"><rect class="pill" x="740" y="249" width="67" height="30" rx="10"/><text x="773.5" y="269.6" class="badge">--plot</text></g>
+  </g>
+</svg>

@@ -1,32 +1,24 @@
-# inverted-dropout-scaling
+# Inverted dropout and activation scaling
 
-A tiny numpy lab for the part of dropout most people skip: the
-**1/(1-p) rescaling of surviving activations during training**
-("inverted dropout"), and what breaks without it.
+Compare naive masking with inverted dropout in NumPy. The demo measures
+how training and inference differ when a layer randomly drops activations.
 
-## Why this matters
+## Why scale the surviving activations?
 
-The popular description of dropout — "randomly zero neurons during
-training, do nothing at inference" — is incomplete. Consider a neuron
-receiving input from 100 units whose activations and weights are all 1:
+Suppose a neuron receives 100 inputs, each with activation and weight 1.
+At a dropout probability of 0.4, masking alone gives an expected sum of 60
+during training and a sum of 100 during inference.
 
-- training with p = 0.4 and *only* masking → expected input ≈ **60**
-- inference (no dropout) → input = **100**
+Inverted dropout divides each retained activation by the probability of
+keeping it. For a fixed activation $`x`$ and a Bernoulli mask $`M`$ that
+equals one with probability $`1-p`$ and drop probability below one,
 
-Downstream layers would train against one input scale and be evaluated
-against another, so the network's calibration silently breaks between
-training and inference. The fix used by every modern framework (this is
-what `torch.nn.Dropout` does) is to also divide the surviving
-activations by `1 - p` during training. The expectation is then
-preserved:
-
-```
-E[x * mask / (1 - p)] = x * (1 - p) / (1 - p) = x
+```math
+\mathbb{E}\left[\frac{xM}{1-p}\right]=\frac{x(1-p)}{1-p}=x.
 ```
 
-so training-time and inference-time statistics agree, and inference
-requires no special handling at all. This repo implements both the
-naive and inverted variants from scratch and measures the mismatch.
+This preserves the **mean**. Individual training draws still vary, while
+the layer returns the original activations at inference.
 
 ## Code map
 
@@ -38,13 +30,7 @@ naive and inverted variants from scratch and measures the mismatch.
 
 ## What runs where
 
-```mermaid
-flowchart LR
-    D[dropout.py<br/>Dropout layer] --> E1[exp 1: expected input<br/>naive ~60 vs inverted ~100]
-    D --> E2[exp 2: kept values<br/>equal x / 1-p exactly]
-    D --> E3[exp 3: Monte-Carlo<br/>train vs inference distributions]
-    E3 -->|--plot| H[distributions.png]
-```
+![Inverted dropout and activation scaling · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
