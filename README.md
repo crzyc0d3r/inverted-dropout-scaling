@@ -42,4 +42,4 @@ python demo.py --plot   # also saves distributions.png
 
 Expected output: naive-dropout training mean ≈ 60, inverted ≈ 100,
 inference = 100; the element check asserts that every retained value
-equals `x / (1 - p)` and that eval mode is an exact identity.
+equals $`\frac{x}{1-p}`$ and that eval mode is an exact identity.
